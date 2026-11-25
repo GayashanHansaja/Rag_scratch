@@ -33,3 +33,22 @@ for file in Path("doc").glob("*.md"):
 #Embedding the chunk vectors
 chunk_vectors = embedding(chunks)
 print(f"Embedded {len(chunks)} chunks into {len(chunk_vectors)} vectors")
+
+#Retrieval
+def retrieve(question, top_k=3):
+    question_vector = embedding([question])[0]
+    scores = chunk_vectors @ question_vector / (np.linalg.norm(chunk_vectors,axis=1) * np.linalg.norm(question_vector))
+    return [chunks[i] for i in np.argsort(scores)[::-1][:top_k]]
+
+while True:
+    question = input("Ask: ")
+    context = "\n\n".join(retrieve(question))
+    print(context)
+    prompt = f"""Answer the question using ONLY the context below.
+If the answer isn't in the context, say "I don't know".
+
+Context:
+{context}
+
+Question: {question}"""
+    print("\n" + chat(prompt) + "\n")
