@@ -9,6 +9,8 @@ load_dotenv()
 client = QdrantClient(
     url=os.getenv("QDRANT_URL"),
     api_key=os.getenv("QDRANT_API_KEY"),
+    #timeout=30,
 )
 
-print(client.get_collections())
+if __name__ == "__main__":
+    print(client.get_collections())
