@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "numpy>=2.5.5",
+    "ollama>=0.6.5",
     "python-dotenv>=1.2.4",
     "qdrant-client>=1.21.0",
     "requests>=2.34.2",
